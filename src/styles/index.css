@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base resets ─────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-surface-950 text-neutral-100 font-sans antialiased;
+    min-height: 100dvh;
+  }
+
+  /* Focus visible ring — only for keyboard navigation */
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-surface-950;
+  }
+
+  /* Hide scrollbar utility */
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Smooth image rendering */
+  img {
+    @apply max-w-full;
+    image-rendering: auto;
+  }
+
+  /* Skip to main content link */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-brand-500 focus:text-surface-950 focus:rounded-xl focus:font-semibold;
+  }
+}
+
+/* ─── Component utilities ─────────────────────────────────── */
+@layer components {
+  /* Cinematic card hover */
+  .movie-card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-glow;
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-400 to-brand-600 bg-clip-text text-transparent;
+  }
+
+  /* Glass morphism surface */
+  .glass {
+    @apply bg-surface-800/60 backdrop-blur-md border border-surface-700/50;
+  }
+
+  /* Aspect ratio poster */
+  .aspect-poster {
+    aspect-ratio: 2 / 3;
+  }
+}
+
+/* ─── Light theme overrides ───────────────────────────────── */
+:root:not(.dark) {
+  --bg-primary: #f8f8fc;
+  --text-primary: #141420;
+}
+
+html:not(.dark) body {
+  background-color: #f0f0f8;
+  color: #141420;
+}
+
+html:not(.dark) .bg-surface-950 { background-color: #f0f0f8; }
+html:not(.dark) .bg-surface-900 { background-color: #e8e8f0; }
+html:not(.dark) .bg-surface-800 { background-color: #ffffff; }
+html:not(.dark) .bg-surface-700 { background-color: #f0f0f8; }
+html:not(.dark) .border-surface-800 { border-color: #d8d8e8; }
+html:not(.dark) .border-surface-700 { border-color: #d0d0e0; }
+html:not(.dark) .border-surface-600 { border-color: #c0c0d0; }
+html:not(.dark) .text-neutral-100 { color: #141420; }
+html:not(.dark) .text-neutral-200 { color: #252530; }
+html:not(.dark) .text-neutral-300 { color: #3a3a48; }
+html:not(.dark) .text-neutral-400 { color: #505060; }
+html:not(.dark) .text-neutral-500 { color: #6a6a80; }
+html:not(.dark) .text-neutral-600 { color: #9090a8; }
